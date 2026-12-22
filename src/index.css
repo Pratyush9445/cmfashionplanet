@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #131a1e;
+  --color-ink-soft: #1e272c;
+  --color-ivory: #f6f1e8;
+  --color-sand: #e9dfcd;
+  --color-stone: #6b6459;
+  --color-gold: #b48f52;
+  --color-gold-light: #d2b37a;
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Jost", "Helvetica Neue", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.eyebrow { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 500; color: var(--color-gold); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .95rem 1.8rem; font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: background .35s, color .35s, border-color .35s, transform .35s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: var(--color-gold); color: var(--color-ink); }
+.btn-gold:hover { background: var(--color-gold-light); }
+.btn-dark { background: var(--color-ink); color: var(--color-ivory); }
+.btn-dark:hover { background: var(--color-ink-soft); }
+.btn-outline-light { border: 1px solid rgb(246 241 232 / .6); color: var(--color-ivory); }
+.btn-outline-light:hover { background: var(--color-ivory); color: var(--color-ink); }
+.btn-outline-dark { border: 1px solid var(--color-ink); color: var(--color-ink); }
+.btn-outline-dark:hover { background: var(--color-ink); color: var(--color-ivory); }
+
+/* Reveal on scroll — content stays visible when JS or IntersectionObserver is unavailable */
+.reveal-ready .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hero entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes slowzoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero-zoom { animation: slowzoom 9s ease-out both; }
+
+/* Gold hairline under section headings */
+.rule { display: block; width: 56px; height: 1px; background: var(--color-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-ready .reveal { opacity: 1; transform: none; }
+}
